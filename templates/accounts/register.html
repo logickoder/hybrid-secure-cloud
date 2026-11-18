@@ -1,14 +1,13 @@
-{% extends 'base.html' %}
+{% extends 'auth_base.html' %}
 {% block title %}Create account · Hybrid Secure Cloud Storage{% endblock %}
-{% block main_class %}page narrow{% endblock %}
 {% block content %}
 <h1>Create account</h1>
-<p class="muted">A master key is generated for you and hidden inside a carrier image.</p>
+<p class="lede">A master key is generated for you and hidden inside a carrier image.</p>
 {% include 'form_errors.html' %}
 <form method="post" class="stack">
   {% csrf_token %}
   {% for field in form %}{% include 'field.html' %}{% endfor %}
-  <button class="primary" type="submit">Create account</button>
+  <button class="btn btn-primary btn-block" type="submit">Create account</button>
 </form>
-<p class="muted">Have an account? <a href="{% url 'accounts:login' %}">Sign in</a>.</p>
+<p class="card-foot">Have an account? <a href="{% url 'accounts:login' %}">Sign in</a></p>
 {% endblock %}

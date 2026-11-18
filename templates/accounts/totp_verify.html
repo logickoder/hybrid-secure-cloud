@@ -1,19 +1,20 @@
-{% extends 'base.html' %}
+{% extends 'auth_base.html' %}
 {% block title %}Verify · Hybrid Secure Cloud Storage{% endblock %}
-{% block main_class %}page narrow{% endblock %}
 {% block content %}
+<span class="card-icon"><svg class="icon"><use href="#{% if step_up %}i-key{% else %}i-phone{% endif %}"/></svg></span>
 {% if step_up %}
   <h1>Confirm to decrypt</h1>
-  <p class="muted">Decryption needs a fresh code. Enter the 6-digit code from your authenticator app.</p>
+  <p class="lede">Decryption needs a fresh code. Enter the 6-digit code from your authenticator app.</p>
 {% else %}
   <h1>Two-factor check</h1>
-  <p class="muted">Enter the 6-digit code from your authenticator app.</p>
+  <p class="lede">Enter the 6-digit code from your authenticator app.</p>
 {% endif %}
 {% include 'form_errors.html' %}
 <form method="post" class="stack">
   {% csrf_token %}
   {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
   {% include 'field.html' with field=form.code %}
-  <button class="primary" type="submit">Verify</button>
+  <button class="btn btn-primary btn-block" type="submit">Verify</button>
 </form>
+{% if step_up %}<p class="card-foot"><a href="{% url 'vault:dashboard' %}">Back to my files</a></p>{% endif %}
 {% endblock %}

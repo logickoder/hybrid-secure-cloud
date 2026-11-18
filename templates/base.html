@@ -4,24 +4,23 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}Hybrid Secure Cloud Storage{% endblock %}</title>
+  <link rel="icon" href="{% static 'favicon.svg' %}" type="image/svg+xml">
   <link rel="stylesheet" href="{% static 'css/app.css' %}">
+  <script src="{% static 'js/app.js' %}" defer></script>
 </head>
-<body>
-  <header class="topbar">
-    <a class="brand" href="{% url 'vault:dashboard' %}">Hybrid Secure Cloud Storage</a>
-    {% if user.is_authenticated %}
-      <form method="post" action="{% url 'accounts:logout' %}">
-        {% csrf_token %}
-        <span class="muted">{{ user.username }}</span>
-        <button class="link" type="submit">Sign out</button>
-      </form>
-    {% endif %}
-  </header>
-  <main class="{% block main_class %}page{% endblock %}">
-    {% for message in messages %}
-      <p class="notice notice-{{ message.tags }}" role="status">{{ message }}</p>
-    {% endfor %}
-    {% block content %}{% endblock %}
-  </main>
+<body class="{% block body_class %}{% endblock %}">
+  {% include 'icons.html' %}
+  {% block body %}{% endblock %}
+  {% if messages %}
+    <div class="toasts" aria-live="polite">
+      {% for message in messages %}
+        <div class="toast toast-{{ message.tags }}" role="{% if message.level_tag == 'error' %}alert{% else %}status{% endif %}">
+          <svg class="icon toast-icon"><use href="#{% if message.level_tag == 'error' %}i-alert{% else %}i-check{% endif %}"/></svg>
+          <p>{{ message }}</p>
+          <button class="icon-btn toast-close" type="button" data-dismiss aria-label="Dismiss"><svg class="icon"><use href="#i-close"/></svg></button>
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
 </body>
 </html>

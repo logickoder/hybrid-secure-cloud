@@ -1,19 +1,25 @@
-{% extends 'base.html' %}
+{% extends 'auth_base.html' %}
 {% block title %}Set up two-factor · Hybrid Secure Cloud Storage{% endblock %}
-{% block main_class %}page narrow{% endblock %}
+{% block card_class %}card-wide{% endblock %}
 {% block content %}
 <h1>Set up two-factor authentication</h1>
-<ol class="steps">
-  <li>Open Google Authenticator, Microsoft Authenticator or Authy.</li>
-  <li>Scan this code.</li>
-  <li>Enter the 6-digit code the app shows.</li>
-</ol>
-<div class="qr">{{ qr_svg|safe }}</div>
-<p class="muted">Can't scan? Enter this key manually: <code>{{ secret }}</code></p>
+<p class="lede">Every sign-in and every download asks for a code from your phone.</p>
+<div class="setup">
+  <div class="qr">{{ qr_svg|safe }}</div>
+  <ol class="steps">
+    <li>Open Google Authenticator, Microsoft Authenticator or Authy.</li>
+    <li>Scan this code.</li>
+    <li>Enter the 6-digit code the app shows.</li>
+  </ol>
+</div>
+<details class="manual">
+  <summary>Can't scan? Enter the key manually</summary>
+  <code>{{ secret }}</code>
+</details>
 {% include 'form_errors.html' %}
 <form method="post" class="stack">
   {% csrf_token %}
   {% include 'field.html' with field=form.code %}
-  <button class="primary" type="submit">Verify and finish</button>
+  <button class="btn btn-primary btn-block" type="submit">Verify and finish</button>
 </form>
 {% endblock %}

@@ -23,3 +23,24 @@ class StoredFile(models.Model):
 
     def __str__(self) -> str:
         return self.name
+
+    @property
+    def kind(self) -> str:
+        """File family for the list icon colour."""
+        ext = self.name.rsplit('.', 1)[-1].lower() if '.' in self.name else ''
+        return FILE_KINDS.get(ext, 'other')
+
+    @property
+    def icon(self) -> str:
+        """Sprite id for the list icon."""
+        return 'i-image' if self.kind == 'image' else 'i-file'
+
+
+FILE_KINDS = {
+    'pdf': 'pdf',
+    **dict.fromkeys(('doc', 'docx', 'txt', 'md', 'rtf', 'odt'), 'doc'),
+    **dict.fromkeys(('xls', 'xlsx', 'csv', 'ods'), 'sheet'),
+    **dict.fromkeys(('ppt', 'pptx', 'odp', 'key'), 'slides'),
+    **dict.fromkeys(('png', 'jpg', 'jpeg', 'gif', 'webp', 'svg', 'heic'), 'image'),
+    **dict.fromkeys(('zip', 'rar', '7z', 'tar', 'gz'), 'archive'),
+}

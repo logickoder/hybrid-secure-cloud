@@ -20,9 +20,14 @@ from .models import StoredFile
 
 @login_required
 def dashboard(request: HttpRequest) -> HttpResponse:
-    files = StoredFile.objects.filter(owner=request.user)
+    files = list(StoredFile.objects.filter(owner=request.user).defer('wrapped_keys'))
     limit_mb = settings.MAX_UPLOAD_SIZE // (1024 * 1024)
-    return render(request, 'vault/dashboard.html', {'files': files, 'limit_mb': limit_mb})
+    used = sum(f.size for f in files)
+    return render(
+        request,
+        'vault/dashboard.html',
+        {'files': files, 'limit_mb': limit_mb, 'max_bytes': settings.MAX_UPLOAD_SIZE, 'used': used},
+    )
 
 
 @login_required
